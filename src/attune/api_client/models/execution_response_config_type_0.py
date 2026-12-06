@@ -7,12 +7,12 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
-T = TypeVar("T", bound="ApiResponseExecutionResponseDataResult")
+T = TypeVar("T", bound="ExecutionResponseConfigType0")
 
 
 @_attrs_define
-class ApiResponseExecutionResponseDataResult:
-    """Execution result/output"""
+class ExecutionResponseConfigType0:
+    """Execution configuration/parameters"""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -26,10 +26,10 @@ class ApiResponseExecutionResponseDataResult:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        api_response_execution_response_data_result = cls()
+        execution_response_config_type_0 = cls()
 
-        api_response_execution_response_data_result.additional_properties = d
-        return api_response_execution_response_data_result
+        execution_response_config_type_0.additional_properties = d
+        return execution_response_config_type_0
 
     @property
     def additional_keys(self) -> list[str]:

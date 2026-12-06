@@ -18,7 +18,13 @@ def _get_kwargs(
     action_ref: None | str | Unset = UNSET,
     trigger_ref: None | str | Unset = UNSET,
     enabled: bool | None | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_attune_accept_partial_sensor_rules, Unset):
+        headers["X-Attune-Accept-Partial-Sensor-Rules"] = (
+            x_attune_accept_partial_sensor_rules
+        )
 
     params: dict[str, Any] = {}
 
@@ -69,6 +75,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -79,6 +86,10 @@ def _parse_response(
         response_200 = PaginatedResponseRuleSummary.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
 
     if response.status_code == 500:
         response_500 = cast(Any, None)
@@ -111,6 +122,7 @@ def sync_detailed(
     action_ref: None | str | Unset = UNSET,
     trigger_ref: None | str | Unset = UNSET,
     enabled: bool | None | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Response[Any | PaginatedResponseRuleSummary]:
     """List all rules with pagination
 
@@ -122,6 +134,7 @@ def sync_detailed(
         action_ref (None | str | Unset):
         trigger_ref (None | str | Unset):
         enabled (bool | None | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,6 +152,7 @@ def sync_detailed(
         action_ref=action_ref,
         trigger_ref=trigger_ref,
         enabled=enabled,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     )
 
     response = client.get_httpx_client().request(
@@ -158,6 +172,7 @@ def sync(
     action_ref: None | str | Unset = UNSET,
     trigger_ref: None | str | Unset = UNSET,
     enabled: bool | None | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Any | PaginatedResponseRuleSummary | None:
     """List all rules with pagination
 
@@ -169,6 +184,7 @@ def sync(
         action_ref (None | str | Unset):
         trigger_ref (None | str | Unset):
         enabled (bool | None | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,6 +203,7 @@ def sync(
         action_ref=action_ref,
         trigger_ref=trigger_ref,
         enabled=enabled,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     ).parsed
 
 
@@ -200,6 +217,7 @@ async def asyncio_detailed(
     action_ref: None | str | Unset = UNSET,
     trigger_ref: None | str | Unset = UNSET,
     enabled: bool | None | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Response[Any | PaginatedResponseRuleSummary]:
     """List all rules with pagination
 
@@ -211,6 +229,7 @@ async def asyncio_detailed(
         action_ref (None | str | Unset):
         trigger_ref (None | str | Unset):
         enabled (bool | None | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -228,6 +247,7 @@ async def asyncio_detailed(
         action_ref=action_ref,
         trigger_ref=trigger_ref,
         enabled=enabled,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -245,6 +265,7 @@ async def asyncio(
     action_ref: None | str | Unset = UNSET,
     trigger_ref: None | str | Unset = UNSET,
     enabled: bool | None | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Any | PaginatedResponseRuleSummary | None:
     """List all rules with pagination
 
@@ -256,6 +277,7 @@ async def asyncio(
         action_ref (None | str | Unset):
         trigger_ref (None | str | Unset):
         enabled (bool | None | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -275,5 +297,6 @@ async def asyncio(
             action_ref=action_ref,
             trigger_ref=trigger_ref,
             enabled=enabled,
+            x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
         )
     ).parsed

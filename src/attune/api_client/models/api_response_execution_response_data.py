@@ -13,14 +13,14 @@ from ..models.retention_policy_type import RetentionPolicyType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.api_response_execution_response_data_config import (
-        ApiResponseExecutionResponseDataConfig,
+    from ..models.api_response_execution_response_data_config_type_0 import (
+        ApiResponseExecutionResponseDataConfigType0,
     )
     from ..models.api_response_execution_response_data_log_delivery_type_0 import (
         ApiResponseExecutionResponseDataLogDeliveryType0,
     )
-    from ..models.api_response_execution_response_data_result import (
-        ApiResponseExecutionResponseDataResult,
+    from ..models.api_response_execution_response_data_result_type_0 import (
+        ApiResponseExecutionResponseDataResultType0,
     )
     from ..models.api_response_execution_response_data_revealed_output_channels_type_0 import (
         ApiResponseExecutionResponseDataRevealedOutputChannelsType0,
@@ -48,10 +48,10 @@ class ApiResponseExecutionResponseData:
 
     Attributes:
         action_ref (str): Action reference Example: slack.post_message.
-        config (ApiResponseExecutionResponseDataConfig): Execution configuration/parameters
+        config (ApiResponseExecutionResponseDataConfigType0 | None): Execution configuration/parameters
         created (datetime.datetime): Creation timestamp Example: 2024-01-13T10:30:00Z.
         id (int): Execution ID Example: 1.
-        result (ApiResponseExecutionResponseDataResult): Execution result/output
+        result (ApiResponseExecutionResponseDataResultType0 | None): Execution result/output
         status (ExecutionStatus):
         updated (datetime.datetime): Last update timestamp Example: 2024-01-13T10:35:00Z.
         action (int | None | Unset): Action ID (optional, may be null for ad-hoc executions) Example: 1.
@@ -88,10 +88,10 @@ class ApiResponseExecutionResponseData:
     """
 
     action_ref: str
-    config: ApiResponseExecutionResponseDataConfig
+    config: ApiResponseExecutionResponseDataConfigType0 | None
     created: datetime.datetime
     id: int
-    result: ApiResponseExecutionResponseDataResult
+    result: ApiResponseExecutionResponseDataResultType0 | None
     status: ExecutionStatus
     updated: datetime.datetime
     action: int | None | Unset = UNSET
@@ -128,8 +128,14 @@ class ApiResponseExecutionResponseData:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.api_response_execution_response_data_config_type_0 import (
+            ApiResponseExecutionResponseDataConfigType0,
+        )
         from ..models.api_response_execution_response_data_log_delivery_type_0 import (
             ApiResponseExecutionResponseDataLogDeliveryType0,
+        )
+        from ..models.api_response_execution_response_data_result_type_0 import (
+            ApiResponseExecutionResponseDataResultType0,
         )
         from ..models.api_response_execution_response_data_revealed_output_channels_type_0 import (
             ApiResponseExecutionResponseDataRevealedOutputChannelsType0,
@@ -146,13 +152,21 @@ class ApiResponseExecutionResponseData:
 
         action_ref = self.action_ref
 
-        config = self.config.to_dict()
+        config: dict[str, Any] | None
+        if isinstance(self.config, ApiResponseExecutionResponseDataConfigType0):
+            config = self.config.to_dict()
+        else:
+            config = self.config
 
         created = self.created.isoformat()
 
         id = self.id
 
-        result = self.result.to_dict()
+        result: dict[str, Any] | None
+        if isinstance(self.result, ApiResponseExecutionResponseDataResultType0):
+            result = self.result.to_dict()
+        else:
+            result = self.result
 
         status = self.status.value
 
@@ -359,14 +373,14 @@ class ApiResponseExecutionResponseData:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.api_response_execution_response_data_config import (
-            ApiResponseExecutionResponseDataConfig,
+        from ..models.api_response_execution_response_data_config_type_0 import (
+            ApiResponseExecutionResponseDataConfigType0,
         )
         from ..models.api_response_execution_response_data_log_delivery_type_0 import (
             ApiResponseExecutionResponseDataLogDeliveryType0,
         )
-        from ..models.api_response_execution_response_data_result import (
-            ApiResponseExecutionResponseDataResult,
+        from ..models.api_response_execution_response_data_result_type_0 import (
+            ApiResponseExecutionResponseDataResultType0,
         )
         from ..models.api_response_execution_response_data_revealed_output_channels_type_0 import (
             ApiResponseExecutionResponseDataRevealedOutputChannelsType0,
@@ -387,13 +401,47 @@ class ApiResponseExecutionResponseData:
         d = dict(src_dict)
         action_ref = d.pop("action_ref")
 
-        config = ApiResponseExecutionResponseDataConfig.from_dict(d.pop("config"))
+        def _parse_config(
+            data: object,
+        ) -> ApiResponseExecutionResponseDataConfigType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                config_type_0 = ApiResponseExecutionResponseDataConfigType0.from_dict(
+                    data
+                )
+
+                return config_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ApiResponseExecutionResponseDataConfigType0 | None, data)
+
+        config = _parse_config(d.pop("config"))
 
         created = datetime.datetime.fromisoformat(d.pop("created"))
 
         id = d.pop("id")
 
-        result = ApiResponseExecutionResponseDataResult.from_dict(d.pop("result"))
+        def _parse_result(
+            data: object,
+        ) -> ApiResponseExecutionResponseDataResultType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                result_type_0 = ApiResponseExecutionResponseDataResultType0.from_dict(
+                    data
+                )
+
+                return result_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ApiResponseExecutionResponseDataResultType0 | None, data)
+
+        result = _parse_result(d.pop("result"))
 
         status = ExecutionStatus(d.pop("status"))
 

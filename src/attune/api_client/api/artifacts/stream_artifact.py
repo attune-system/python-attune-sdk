@@ -49,6 +49,9 @@ def _parse_response(
     if response.status_code == 404:
         return None
 
+    if response.status_code == 409:
+        return None
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -77,16 +80,21 @@ def sync_detailed(
      The endpoint:
     1. Streams committed immutable log segments when the version has an
        object-segment log stream.
-    2. Otherwise, waits for the allocated file and tails appended bytes.
-    3. When no new bytes have appeared for several consecutive checks **and** the
-       linked execution (if any) has reached a terminal status, it sends a `done`
-       event and the stream ends.
-    4. If the client disconnects the stream is cleaned up automatically.
+    2. For published objects, emits a UTF-8 text preview as `content` and
+       `append` chunks, then `done` at EOF. Recorded credentials can preview
+       published files with a `text/` content type prefix or `application/json`.
+       Use the download endpoint for other recorded files or for exact bytes.
+    3. For eligible shared files, waits for the file and tails appended bytes.
+    4. Attached shared logs end with `done` after sealing and draining their final
+       bytes. Other shared-file tails end after several idle checks once the linked
+       execution finishes, or after an idle grace period when there is no execution.
+    5. If the client disconnects the stream is cleaned up automatically.
 
     **Event types** (SSE `event:` field):
-    - `content`  – full file content up to the current offset (sent once)
-    - `append`   – incremental bytes appended since the last event
-    - `waiting`  – file does not exist yet; sent periodically while waiting
+    - `content`  – initial text chunk
+    - `append`   – subsequent text chunk
+    - `waiting`  – an eligible shared file is being opened or was truncated.
+                   Replace the preview buffer on the next `content` event.
     - `done`     – no more data expected; stream will close
     - `error`    – something went wrong; `data` contains a human-readable message
 
@@ -125,16 +133,21 @@ async def asyncio_detailed(
      The endpoint:
     1. Streams committed immutable log segments when the version has an
        object-segment log stream.
-    2. Otherwise, waits for the allocated file and tails appended bytes.
-    3. When no new bytes have appeared for several consecutive checks **and** the
-       linked execution (if any) has reached a terminal status, it sends a `done`
-       event and the stream ends.
-    4. If the client disconnects the stream is cleaned up automatically.
+    2. For published objects, emits a UTF-8 text preview as `content` and
+       `append` chunks, then `done` at EOF. Recorded credentials can preview
+       published files with a `text/` content type prefix or `application/json`.
+       Use the download endpoint for other recorded files or for exact bytes.
+    3. For eligible shared files, waits for the file and tails appended bytes.
+    4. Attached shared logs end with `done` after sealing and draining their final
+       bytes. Other shared-file tails end after several idle checks once the linked
+       execution finishes, or after an idle grace period when there is no execution.
+    5. If the client disconnects the stream is cleaned up automatically.
 
     **Event types** (SSE `event:` field):
-    - `content`  – full file content up to the current offset (sent once)
-    - `append`   – incremental bytes appended since the last event
-    - `waiting`  – file does not exist yet; sent periodically while waiting
+    - `content`  – initial text chunk
+    - `append`   – subsequent text chunk
+    - `waiting`  – an eligible shared file is being opened or was truncated.
+                   Replace the preview buffer on the next `content` event.
     - `done`     – no more data expected; stream will close
     - `error`    – something went wrong; `data` contains a human-readable message
 
