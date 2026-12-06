@@ -36,10 +36,16 @@ def _parse_response(
     if response.status_code == 201:
         return None
 
+    if response.status_code == 202:
+        return None
+
     if response.status_code == 400:
         return None
 
     if response.status_code == 401:
+        return None
+
+    if response.status_code == 409:
         return None
 
     if response.status_code == 413:

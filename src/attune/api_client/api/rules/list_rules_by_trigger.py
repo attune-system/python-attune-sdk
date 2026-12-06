@@ -15,7 +15,13 @@ def _get_kwargs(
     *,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_attune_accept_partial_sensor_rules, Unset):
+        headers["X-Attune-Accept-Partial-Sensor-Rules"] = (
+            x_attune_accept_partial_sensor_rules
+        )
 
     params: dict[str, Any] = {}
 
@@ -33,6 +39,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -47,6 +54,10 @@ def _parse_response(
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
 
     if response.status_code == 500:
         response_500 = cast(Any, None)
@@ -75,6 +86,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Response[Any | PaginatedResponseRuleSummary]:
     """List rules by trigger reference
 
@@ -82,6 +94,7 @@ def sync_detailed(
         trigger_ref (str):
         page (int | Unset):
         page_size (int | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -95,6 +108,7 @@ def sync_detailed(
         trigger_ref=trigger_ref,
         page=page,
         page_size=page_size,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     )
 
     response = client.get_httpx_client().request(
@@ -110,6 +124,7 @@ def sync(
     client: AuthenticatedClient | Client,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Any | PaginatedResponseRuleSummary | None:
     """List rules by trigger reference
 
@@ -117,6 +132,7 @@ def sync(
         trigger_ref (str):
         page (int | Unset):
         page_size (int | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,6 +147,7 @@ def sync(
         client=client,
         page=page,
         page_size=page_size,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     ).parsed
 
 
@@ -140,6 +157,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Response[Any | PaginatedResponseRuleSummary]:
     """List rules by trigger reference
 
@@ -147,6 +165,7 @@ async def asyncio_detailed(
         trigger_ref (str):
         page (int | Unset):
         page_size (int | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,6 +179,7 @@ async def asyncio_detailed(
         trigger_ref=trigger_ref,
         page=page,
         page_size=page_size,
+        x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -173,6 +193,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     page: int | Unset = UNSET,
     page_size: int | Unset = UNSET,
+    x_attune_accept_partial_sensor_rules: bool | None | Unset = UNSET,
 ) -> Any | PaginatedResponseRuleSummary | None:
     """List rules by trigger reference
 
@@ -180,6 +201,7 @@ async def asyncio(
         trigger_ref (str):
         page (int | Unset):
         page_size (int | Unset):
+        x_attune_accept_partial_sensor_rules (bool | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,5 +217,6 @@ async def asyncio(
             client=client,
             page=page,
             page_size=page_size,
+            x_attune_accept_partial_sensor_rules=x_attune_accept_partial_sensor_rules,
         )
     ).parsed

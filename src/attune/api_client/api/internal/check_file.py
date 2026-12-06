@@ -35,7 +35,13 @@ def _parse_response(
     if response.status_code == 401:
         return None
 
+    if response.status_code == 403:
+        return None
+
     if response.status_code == 404:
+        return None
+
+    if response.status_code == 409:
         return None
 
     if client.raise_on_unexpected_status:

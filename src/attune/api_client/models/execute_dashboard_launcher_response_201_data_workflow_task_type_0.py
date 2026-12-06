@@ -7,12 +7,12 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
-T = TypeVar("T", bound="GetExecutionResponse200DataResult")
+T = TypeVar("T", bound="ExecuteDashboardLauncherResponse201DataWorkflowTaskType0")
 
 
 @_attrs_define
-class GetExecutionResponse200DataResult:
-    """Execution result/output"""
+class ExecuteDashboardLauncherResponse201DataWorkflowTaskType0:
+    """Workflow task metadata (only populated for workflow task executions)"""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -26,10 +26,10 @@ class GetExecutionResponse200DataResult:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        get_execution_response_200_data_result = cls()
+        execute_dashboard_launcher_response_201_data_workflow_task_type_0 = cls()
 
-        get_execution_response_200_data_result.additional_properties = d
-        return get_execution_response_200_data_result
+        execute_dashboard_launcher_response_201_data_workflow_task_type_0.additional_properties = d
+        return execute_dashboard_launcher_response_201_data_workflow_task_type_0
 
     @property
     def additional_keys(self) -> list[str]:

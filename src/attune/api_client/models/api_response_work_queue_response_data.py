@@ -48,6 +48,11 @@ class ApiResponseWorkQueueResponseData:
         is_adhoc (bool):
         item_schema (ApiResponseWorkQueueResponseDataItemSchema):
         label (str):  Example: Core Inbox.
+        manual_dispatch_pending (bool): Whether a manual step is waiting to create a dispatch.
+        manual_dispatch_waiting_for_executor (bool): Whether a pending step is waiting for an executor that supports
+            manual dispatch.
+        manual_dispatch_waiting_for_rollout (bool): Whether a pending pack-managed step is waiting for coordinated
+            runtime readiness.
         ref (str):  Example: core.inbox.
         reference_allowed_pack_refs (list[str]):  Example: ['incident_response', 'deployments'].
         reference_visibility (ActionReferenceVisibility):
@@ -76,6 +81,9 @@ class ApiResponseWorkQueueResponseData:
     is_adhoc: bool
     item_schema: ApiResponseWorkQueueResponseDataItemSchema
     label: str
+    manual_dispatch_pending: bool
+    manual_dispatch_waiting_for_executor: bool
+    manual_dispatch_waiting_for_rollout: bool
     ref: str
     reference_allowed_pack_refs: list[str]
     reference_visibility: ActionReferenceVisibility
@@ -123,6 +131,12 @@ class ApiResponseWorkQueueResponseData:
         item_schema = self.item_schema.to_dict()
 
         label = self.label
+
+        manual_dispatch_pending = self.manual_dispatch_pending
+
+        manual_dispatch_waiting_for_executor = self.manual_dispatch_waiting_for_executor
+
+        manual_dispatch_waiting_for_rollout = self.manual_dispatch_waiting_for_rollout
 
         ref = self.ref
 
@@ -208,6 +222,9 @@ class ApiResponseWorkQueueResponseData:
                 "is_adhoc": is_adhoc,
                 "item_schema": item_schema,
                 "label": label,
+                "manual_dispatch_pending": manual_dispatch_pending,
+                "manual_dispatch_waiting_for_executor": manual_dispatch_waiting_for_executor,
+                "manual_dispatch_waiting_for_rollout": manual_dispatch_waiting_for_rollout,
                 "ref": ref,
                 "reference_allowed_pack_refs": reference_allowed_pack_refs,
                 "reference_visibility": reference_visibility,
@@ -279,6 +296,16 @@ class ApiResponseWorkQueueResponseData:
         )
 
         label = d.pop("label")
+
+        manual_dispatch_pending = d.pop("manual_dispatch_pending")
+
+        manual_dispatch_waiting_for_executor = d.pop(
+            "manual_dispatch_waiting_for_executor"
+        )
+
+        manual_dispatch_waiting_for_rollout = d.pop(
+            "manual_dispatch_waiting_for_rollout"
+        )
 
         ref = d.pop("ref")
 
@@ -412,6 +439,9 @@ class ApiResponseWorkQueueResponseData:
             is_adhoc=is_adhoc,
             item_schema=item_schema,
             label=label,
+            manual_dispatch_pending=manual_dispatch_pending,
+            manual_dispatch_waiting_for_executor=manual_dispatch_waiting_for_executor,
+            manual_dispatch_waiting_for_rollout=manual_dispatch_waiting_for_rollout,
             ref=ref,
             reference_allowed_pack_refs=reference_allowed_pack_refs,
             reference_visibility=reference_visibility,

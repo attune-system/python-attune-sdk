@@ -13,14 +13,14 @@ from ..models.retention_policy_type import RetentionPolicyType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cancel_execution_response_200_data_config import (
-        CancelExecutionResponse200DataConfig,
+    from ..models.cancel_execution_response_200_data_config_type_0 import (
+        CancelExecutionResponse200DataConfigType0,
     )
     from ..models.cancel_execution_response_200_data_log_delivery_type_0 import (
         CancelExecutionResponse200DataLogDeliveryType0,
     )
-    from ..models.cancel_execution_response_200_data_result import (
-        CancelExecutionResponse200DataResult,
+    from ..models.cancel_execution_response_200_data_result_type_0 import (
+        CancelExecutionResponse200DataResultType0,
     )
     from ..models.cancel_execution_response_200_data_revealed_output_channels_type_0 import (
         CancelExecutionResponse200DataRevealedOutputChannelsType0,
@@ -48,10 +48,10 @@ class CancelExecutionResponse200Data:
 
     Attributes:
         action_ref (str): Action reference Example: slack.post_message.
-        config (CancelExecutionResponse200DataConfig): Execution configuration/parameters
+        config (CancelExecutionResponse200DataConfigType0 | None): Execution configuration/parameters
         created (datetime.datetime): Creation timestamp Example: 2024-01-13T10:30:00Z.
         id (int): Execution ID Example: 1.
-        result (CancelExecutionResponse200DataResult): Execution result/output
+        result (CancelExecutionResponse200DataResultType0 | None): Execution result/output
         status (ExecutionStatus):
         updated (datetime.datetime): Last update timestamp Example: 2024-01-13T10:35:00Z.
         action (int | None | Unset): Action ID (optional, may be null for ad-hoc executions) Example: 1.
@@ -88,10 +88,10 @@ class CancelExecutionResponse200Data:
     """
 
     action_ref: str
-    config: CancelExecutionResponse200DataConfig
+    config: CancelExecutionResponse200DataConfigType0 | None
     created: datetime.datetime
     id: int
-    result: CancelExecutionResponse200DataResult
+    result: CancelExecutionResponse200DataResultType0 | None
     status: ExecutionStatus
     updated: datetime.datetime
     action: int | None | Unset = UNSET
@@ -126,8 +126,14 @@ class CancelExecutionResponse200Data:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cancel_execution_response_200_data_config_type_0 import (
+            CancelExecutionResponse200DataConfigType0,
+        )
         from ..models.cancel_execution_response_200_data_log_delivery_type_0 import (
             CancelExecutionResponse200DataLogDeliveryType0,
+        )
+        from ..models.cancel_execution_response_200_data_result_type_0 import (
+            CancelExecutionResponse200DataResultType0,
         )
         from ..models.cancel_execution_response_200_data_revealed_output_channels_type_0 import (
             CancelExecutionResponse200DataRevealedOutputChannelsType0,
@@ -144,13 +150,21 @@ class CancelExecutionResponse200Data:
 
         action_ref = self.action_ref
 
-        config = self.config.to_dict()
+        config: dict[str, Any] | None
+        if isinstance(self.config, CancelExecutionResponse200DataConfigType0):
+            config = self.config.to_dict()
+        else:
+            config = self.config
 
         created = self.created.isoformat()
 
         id = self.id
 
-        result = self.result.to_dict()
+        result: dict[str, Any] | None
+        if isinstance(self.result, CancelExecutionResponse200DataResultType0):
+            result = self.result.to_dict()
+        else:
+            result = self.result
 
         status = self.status.value
 
@@ -357,14 +371,14 @@ class CancelExecutionResponse200Data:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.cancel_execution_response_200_data_config import (
-            CancelExecutionResponse200DataConfig,
+        from ..models.cancel_execution_response_200_data_config_type_0 import (
+            CancelExecutionResponse200DataConfigType0,
         )
         from ..models.cancel_execution_response_200_data_log_delivery_type_0 import (
             CancelExecutionResponse200DataLogDeliveryType0,
         )
-        from ..models.cancel_execution_response_200_data_result import (
-            CancelExecutionResponse200DataResult,
+        from ..models.cancel_execution_response_200_data_result_type_0 import (
+            CancelExecutionResponse200DataResultType0,
         )
         from ..models.cancel_execution_response_200_data_revealed_output_channels_type_0 import (
             CancelExecutionResponse200DataRevealedOutputChannelsType0,
@@ -385,13 +399,47 @@ class CancelExecutionResponse200Data:
         d = dict(src_dict)
         action_ref = d.pop("action_ref")
 
-        config = CancelExecutionResponse200DataConfig.from_dict(d.pop("config"))
+        def _parse_config(
+            data: object,
+        ) -> CancelExecutionResponse200DataConfigType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                config_type_0 = CancelExecutionResponse200DataConfigType0.from_dict(
+                    data
+                )
+
+                return config_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CancelExecutionResponse200DataConfigType0 | None, data)
+
+        config = _parse_config(d.pop("config"))
 
         created = datetime.datetime.fromisoformat(d.pop("created"))
 
         id = d.pop("id")
 
-        result = CancelExecutionResponse200DataResult.from_dict(d.pop("result"))
+        def _parse_result(
+            data: object,
+        ) -> CancelExecutionResponse200DataResultType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                result_type_0 = CancelExecutionResponse200DataResultType0.from_dict(
+                    data
+                )
+
+                return result_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CancelExecutionResponse200DataResultType0 | None, data)
+
+        result = _parse_result(d.pop("result"))
 
         status = ExecutionStatus(d.pop("status"))
 

@@ -7,11 +7,11 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
-T = TypeVar("T", bound="GetExecutionResponse200DataConfig")
+T = TypeVar("T", bound="GetExecutionResponse200DataConfigType0")
 
 
 @_attrs_define
-class GetExecutionResponse200DataConfig:
+class GetExecutionResponse200DataConfigType0:
     """Execution configuration/parameters"""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -26,10 +26,10 @@ class GetExecutionResponse200DataConfig:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        get_execution_response_200_data_config = cls()
+        get_execution_response_200_data_config_type_0 = cls()
 
-        get_execution_response_200_data_config.additional_properties = d
-        return get_execution_response_200_data_config
+        get_execution_response_200_data_config_type_0.additional_properties = d
+        return get_execution_response_200_data_config_type_0
 
     @property
     def additional_keys(self) -> list[str]:

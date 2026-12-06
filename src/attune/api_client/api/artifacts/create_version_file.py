@@ -80,6 +80,7 @@ def sync_detailed(
     receiving the response. The worker finalizes `size_bytes` after execution.
 
     Only applicable to file-type artifacts (FileBinary, FileDatatable, FileText, Log).
+    Identity callers use the multipart upload endpoint instead.
 
     Args:
         id (int):
@@ -122,6 +123,7 @@ def sync(
     receiving the response. The worker finalizes `size_bytes` after execution.
 
     Only applicable to file-type artifacts (FileBinary, FileDatatable, FileText, Log).
+    Identity callers use the multipart upload endpoint instead.
 
     Args:
         id (int):
@@ -159,6 +161,7 @@ async def asyncio_detailed(
     receiving the response. The worker finalizes `size_bytes` after execution.
 
     Only applicable to file-type artifacts (FileBinary, FileDatatable, FileText, Log).
+    Identity callers use the multipart upload endpoint instead.
 
     Args:
         id (int):
@@ -199,6 +202,7 @@ async def asyncio(
     receiving the response. The worker finalizes `size_bytes` after execution.
 
     Only applicable to file-type artifacts (FileBinary, FileDatatable, FileText, Log).
+    Identity callers use the multipart upload endpoint instead.
 
     Args:
         id (int):

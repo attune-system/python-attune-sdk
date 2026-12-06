@@ -13,11 +13,11 @@ from ..models.retention_policy_type import RetentionPolicyType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.execution_response_config import ExecutionResponseConfig
+    from ..models.execution_response_config_type_0 import ExecutionResponseConfigType0
     from ..models.execution_response_log_delivery_type_0 import (
         ExecutionResponseLogDeliveryType0,
     )
-    from ..models.execution_response_result import ExecutionResponseResult
+    from ..models.execution_response_result_type_0 import ExecutionResponseResultType0
     from ..models.execution_response_revealed_output_channels_type_0 import (
         ExecutionResponseRevealedOutputChannelsType0,
     )
@@ -44,10 +44,10 @@ class ExecutionResponse:
 
     Attributes:
         action_ref (str): Action reference Example: slack.post_message.
-        config (ExecutionResponseConfig): Execution configuration/parameters
+        config (ExecutionResponseConfigType0 | None): Execution configuration/parameters
         created (datetime.datetime): Creation timestamp Example: 2024-01-13T10:30:00Z.
         id (int): Execution ID Example: 1.
-        result (ExecutionResponseResult): Execution result/output
+        result (ExecutionResponseResultType0 | None): Execution result/output
         status (ExecutionStatus):
         updated (datetime.datetime): Last update timestamp Example: 2024-01-13T10:35:00Z.
         action (int | None | Unset): Action ID (optional, may be null for ad-hoc executions) Example: 1.
@@ -84,10 +84,10 @@ class ExecutionResponse:
     """
 
     action_ref: str
-    config: ExecutionResponseConfig
+    config: ExecutionResponseConfigType0 | None
     created: datetime.datetime
     id: int
-    result: ExecutionResponseResult
+    result: ExecutionResponseResultType0 | None
     status: ExecutionStatus
     updated: datetime.datetime
     action: int | None | Unset = UNSET
@@ -116,8 +116,14 @@ class ExecutionResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.execution_response_config_type_0 import (
+            ExecutionResponseConfigType0,
+        )
         from ..models.execution_response_log_delivery_type_0 import (
             ExecutionResponseLogDeliveryType0,
+        )
+        from ..models.execution_response_result_type_0 import (
+            ExecutionResponseResultType0,
         )
         from ..models.execution_response_revealed_output_channels_type_0 import (
             ExecutionResponseRevealedOutputChannelsType0,
@@ -134,13 +140,21 @@ class ExecutionResponse:
 
         action_ref = self.action_ref
 
-        config = self.config.to_dict()
+        config: dict[str, Any] | None
+        if isinstance(self.config, ExecutionResponseConfigType0):
+            config = self.config.to_dict()
+        else:
+            config = self.config
 
         created = self.created.isoformat()
 
         id = self.id
 
-        result = self.result.to_dict()
+        result: dict[str, Any] | None
+        if isinstance(self.result, ExecutionResponseResultType0):
+            result = self.result.to_dict()
+        else:
+            result = self.result
 
         status = self.status.value
 
@@ -338,11 +352,15 @@ class ExecutionResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.execution_response_config import ExecutionResponseConfig
+        from ..models.execution_response_config_type_0 import (
+            ExecutionResponseConfigType0,
+        )
         from ..models.execution_response_log_delivery_type_0 import (
             ExecutionResponseLogDeliveryType0,
         )
-        from ..models.execution_response_result import ExecutionResponseResult
+        from ..models.execution_response_result_type_0 import (
+            ExecutionResponseResultType0,
+        )
         from ..models.execution_response_revealed_output_channels_type_0 import (
             ExecutionResponseRevealedOutputChannelsType0,
         )
@@ -362,13 +380,39 @@ class ExecutionResponse:
         d = dict(src_dict)
         action_ref = d.pop("action_ref")
 
-        config = ExecutionResponseConfig.from_dict(d.pop("config"))
+        def _parse_config(data: object) -> ExecutionResponseConfigType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                config_type_0 = ExecutionResponseConfigType0.from_dict(data)
+
+                return config_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionResponseConfigType0 | None, data)
+
+        config = _parse_config(d.pop("config"))
 
         created = datetime.datetime.fromisoformat(d.pop("created"))
 
         id = d.pop("id")
 
-        result = ExecutionResponseResult.from_dict(d.pop("result"))
+        def _parse_result(data: object) -> ExecutionResponseResultType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                result_type_0 = ExecutionResponseResultType0.from_dict(data)
+
+                return result_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ExecutionResponseResultType0 | None, data)
+
+        result = _parse_result(d.pop("result"))
 
         status = ExecutionStatus(d.pop("status"))
 

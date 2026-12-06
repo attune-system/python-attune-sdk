@@ -127,14 +127,14 @@ from .api_response_event_response_data_schema_binding_type_0 import (
 )
 from .api_response_execution_response import ApiResponseExecutionResponse
 from .api_response_execution_response_data import ApiResponseExecutionResponseData
-from .api_response_execution_response_data_config import (
-    ApiResponseExecutionResponseDataConfig,
+from .api_response_execution_response_data_config_type_0 import (
+    ApiResponseExecutionResponseDataConfigType0,
 )
 from .api_response_execution_response_data_log_delivery_type_0 import (
     ApiResponseExecutionResponseDataLogDeliveryType0,
 )
-from .api_response_execution_response_data_result import (
-    ApiResponseExecutionResponseDataResult,
+from .api_response_execution_response_data_result_type_0 import (
+    ApiResponseExecutionResponseDataResultType0,
 )
 from .api_response_execution_response_data_revealed_output_channels_type_0 import (
     ApiResponseExecutionResponseDataRevealedOutputChannelsType0,
@@ -475,14 +475,14 @@ from .cache_scan_page_api_response import CacheScanPageApiResponse
 from .cache_scan_page_response import CacheScanPageResponse
 from .cancel_execution_response_200 import CancelExecutionResponse200
 from .cancel_execution_response_200_data import CancelExecutionResponse200Data
-from .cancel_execution_response_200_data_config import (
-    CancelExecutionResponse200DataConfig,
+from .cancel_execution_response_200_data_config_type_0 import (
+    CancelExecutionResponse200DataConfigType0,
 )
 from .cancel_execution_response_200_data_log_delivery_type_0 import (
     CancelExecutionResponse200DataLogDeliveryType0,
 )
-from .cancel_execution_response_200_data_result import (
-    CancelExecutionResponse200DataResult,
+from .cancel_execution_response_200_data_result_type_0 import (
+    CancelExecutionResponse200DataResultType0,
 )
 from .cancel_execution_response_200_data_revealed_output_channels_type_0 import (
     CancelExecutionResponse200DataRevealedOutputChannelsType0,
@@ -715,6 +715,12 @@ from .dashboard_data_request_filters import DashboardDataRequestFilters
 from .dashboard_data_response import DashboardDataResponse
 from .dashboard_effective_time_range import DashboardEffectiveTimeRange
 from .dashboard_freshness_mode import DashboardFreshnessMode
+from .dashboard_launch_request import DashboardLaunchRequest
+from .dashboard_launch_request_parameters import DashboardLaunchRequestParameters
+from .dashboard_launcher_schema_response import DashboardLauncherSchemaResponse
+from .dashboard_launcher_schema_response_defaults import (
+    DashboardLauncherSchemaResponseDefaults,
+)
 from .dashboard_list_item_response import DashboardListItemResponse
 from .dashboard_metadata_response import DashboardMetadataResponse
 from .dashboard_metadata_response_spec import DashboardMetadataResponseSpec
@@ -796,12 +802,40 @@ from .event_response_config_type_0 import EventResponseConfigType0
 from .event_response_payload import EventResponsePayload
 from .event_response_schema_binding_type_0 import EventResponseSchemaBindingType0
 from .event_summary import EventSummary
+from .execute_dashboard_launcher_response_201 import ExecuteDashboardLauncherResponse201
+from .execute_dashboard_launcher_response_201_data import (
+    ExecuteDashboardLauncherResponse201Data,
+)
+from .execute_dashboard_launcher_response_201_data_config_type_0 import (
+    ExecuteDashboardLauncherResponse201DataConfigType0,
+)
+from .execute_dashboard_launcher_response_201_data_log_delivery_type_0 import (
+    ExecuteDashboardLauncherResponse201DataLogDeliveryType0,
+)
+from .execute_dashboard_launcher_response_201_data_result_type_0 import (
+    ExecuteDashboardLauncherResponse201DataResultType0,
+)
+from .execute_dashboard_launcher_response_201_data_revealed_output_channels_type_0 import (
+    ExecuteDashboardLauncherResponse201DataRevealedOutputChannelsType0,
+)
+from .execute_dashboard_launcher_response_201_data_worker_affinity_type_0 import (
+    ExecuteDashboardLauncherResponse201DataWorkerAffinityType0,
+)
+from .execute_dashboard_launcher_response_201_data_worker_selector_type_0 import (
+    ExecuteDashboardLauncherResponse201DataWorkerSelectorType0,
+)
+from .execute_dashboard_launcher_response_201_data_worker_tolerations_type_0_item import (
+    ExecuteDashboardLauncherResponse201DataWorkerTolerationsType0Item,
+)
+from .execute_dashboard_launcher_response_201_data_workflow_task_type_0 import (
+    ExecuteDashboardLauncherResponse201DataWorkflowTaskType0,
+)
 from .execution_options_authority_source import ExecutionOptionsAuthoritySource
 from .execution_reschedule_response import ExecutionRescheduleResponse
 from .execution_response import ExecutionResponse
-from .execution_response_config import ExecutionResponseConfig
+from .execution_response_config_type_0 import ExecutionResponseConfigType0
 from .execution_response_log_delivery_type_0 import ExecutionResponseLogDeliveryType0
-from .execution_response_result import ExecutionResponseResult
+from .execution_response_result_type_0 import ExecutionResponseResultType0
 from .execution_response_revealed_output_channels_type_0 import (
     ExecutionResponseRevealedOutputChannelsType0,
 )
@@ -850,6 +884,15 @@ from .get_dashboard_analytics_response_200 import GetDashboardAnalyticsResponse2
 from .get_dashboard_analytics_response_200_data import (
     GetDashboardAnalyticsResponse200Data,
 )
+from .get_dashboard_launcher_schema_response_200 import (
+    GetDashboardLauncherSchemaResponse200,
+)
+from .get_dashboard_launcher_schema_response_200_data import (
+    GetDashboardLauncherSchemaResponse200Data,
+)
+from .get_dashboard_launcher_schema_response_200_data_defaults import (
+    GetDashboardLauncherSchemaResponse200DataDefaults,
+)
 from .get_enforcement_volume_analytics_response_200 import (
     GetEnforcementVolumeAnalyticsResponse200,
 )
@@ -864,11 +907,15 @@ from .get_execution_options_response_200 import GetExecutionOptionsResponse200
 from .get_execution_options_response_200_data import GetExecutionOptionsResponse200Data
 from .get_execution_response_200 import GetExecutionResponse200
 from .get_execution_response_200_data import GetExecutionResponse200Data
-from .get_execution_response_200_data_config import GetExecutionResponse200DataConfig
+from .get_execution_response_200_data_config_type_0 import (
+    GetExecutionResponse200DataConfigType0,
+)
 from .get_execution_response_200_data_log_delivery_type_0 import (
     GetExecutionResponse200DataLogDeliveryType0,
 )
-from .get_execution_response_200_data_result import GetExecutionResponse200DataResult
+from .get_execution_response_200_data_result_type_0 import (
+    GetExecutionResponse200DataResultType0,
+)
 from .get_execution_response_200_data_revealed_output_channels_type_0 import (
     GetExecutionResponse200DataRevealedOutputChannelsType0,
 )
@@ -1760,9 +1807,9 @@ __all__ = (
     "ApiResponseEventResponseDataSchemaBindingType0",
     "ApiResponseExecutionResponse",
     "ApiResponseExecutionResponseData",
-    "ApiResponseExecutionResponseDataConfig",
+    "ApiResponseExecutionResponseDataConfigType0",
     "ApiResponseExecutionResponseDataLogDeliveryType0",
-    "ApiResponseExecutionResponseDataResult",
+    "ApiResponseExecutionResponseDataResultType0",
     "ApiResponseExecutionResponseDataRevealedOutputChannelsType0",
     "ApiResponseExecutionResponseDataWorkerAffinityType0",
     "ApiResponseExecutionResponseDataWorkerSelectorType0",
@@ -1960,9 +2007,9 @@ __all__ = (
     "CacheScanPageResponse",
     "CancelExecutionResponse200",
     "CancelExecutionResponse200Data",
-    "CancelExecutionResponse200DataConfig",
+    "CancelExecutionResponse200DataConfigType0",
     "CancelExecutionResponse200DataLogDeliveryType0",
-    "CancelExecutionResponse200DataResult",
+    "CancelExecutionResponse200DataResultType0",
     "CancelExecutionResponse200DataRevealedOutputChannelsType0",
     "CancelExecutionResponse200DataWorkerAffinityType0",
     "CancelExecutionResponse200DataWorkerSelectorType0",
@@ -2110,6 +2157,10 @@ __all__ = (
     "DashboardDataResponse",
     "DashboardEffectiveTimeRange",
     "DashboardFreshnessMode",
+    "DashboardLaunchRequest",
+    "DashboardLaunchRequestParameters",
+    "DashboardLauncherSchemaResponse",
+    "DashboardLauncherSchemaResponseDefaults",
     "DashboardListItemResponse",
     "DashboardMetadataResponse",
     "DashboardMetadataResponseSpec",
@@ -2167,12 +2218,22 @@ __all__ = (
     "EventResponsePayload",
     "EventResponseSchemaBindingType0",
     "EventSummary",
+    "ExecuteDashboardLauncherResponse201",
+    "ExecuteDashboardLauncherResponse201Data",
+    "ExecuteDashboardLauncherResponse201DataConfigType0",
+    "ExecuteDashboardLauncherResponse201DataLogDeliveryType0",
+    "ExecuteDashboardLauncherResponse201DataResultType0",
+    "ExecuteDashboardLauncherResponse201DataRevealedOutputChannelsType0",
+    "ExecuteDashboardLauncherResponse201DataWorkerAffinityType0",
+    "ExecuteDashboardLauncherResponse201DataWorkerSelectorType0",
+    "ExecuteDashboardLauncherResponse201DataWorkerTolerationsType0Item",
+    "ExecuteDashboardLauncherResponse201DataWorkflowTaskType0",
     "ExecutionOptionsAuthoritySource",
     "ExecutionRescheduleResponse",
     "ExecutionResponse",
-    "ExecutionResponseConfig",
+    "ExecutionResponseConfigType0",
     "ExecutionResponseLogDeliveryType0",
-    "ExecutionResponseResult",
+    "ExecutionResponseResultType0",
     "ExecutionResponseRevealedOutputChannelsType0",
     "ExecutionResponseWorkerAffinityType0",
     "ExecutionResponseWorkerSelectorType0",
@@ -2203,6 +2264,9 @@ __all__ = (
     "GetCurrentUserResponse200Data",
     "GetDashboardAnalyticsResponse200",
     "GetDashboardAnalyticsResponse200Data",
+    "GetDashboardLauncherSchemaResponse200",
+    "GetDashboardLauncherSchemaResponse200Data",
+    "GetDashboardLauncherSchemaResponse200DataDefaults",
     "GetEnforcementVolumeAnalyticsResponse200",
     "GetEnforcementVolumeAnalyticsResponse200Data",
     "GetEventVolumeAnalyticsResponse200",
@@ -2211,9 +2275,9 @@ __all__ = (
     "GetExecutionOptionsResponse200Data",
     "GetExecutionResponse200",
     "GetExecutionResponse200Data",
-    "GetExecutionResponse200DataConfig",
+    "GetExecutionResponse200DataConfigType0",
     "GetExecutionResponse200DataLogDeliveryType0",
-    "GetExecutionResponse200DataResult",
+    "GetExecutionResponse200DataResultType0",
     "GetExecutionResponse200DataRevealedOutputChannelsType0",
     "GetExecutionResponse200DataWorkerAffinityType0",
     "GetExecutionResponse200DataWorkerSelectorType0",
