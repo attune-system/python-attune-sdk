@@ -1,6 +1,6 @@
 {
   "source": "attune/web/openapi.json",
-  "openapi_info_version": "0.11.3",
+  "openapi_info_version": "0.11.4",
   "operation_count": 283,
   "sha256": "8dc2af2e7f621be4ed70120a291c4b2d4d3c75743455cbe241ce607b668db32c"
 }
