@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from attune.action import read_params, run_action
+from attune.action import emit_error, read_params, run_action
 
 
 class TestReadParams:
@@ -81,11 +81,14 @@ class TestRunAction:
                 run_action(my_action)
         assert exc_info.value.code == 1
         assert capsys.readouterr().out == ""
-        assert "missing 1 required positional argument: 'url'" in caplog.text
+        assert caplog.messages == ["Action failed"]
 
-    def test_action_exception_is_logged(self, capsys, caplog):
-        def my_action(name: str = "x"):
-            raise ValueError("something went wrong")
+    def test_default_failure_log_omits_exception_details(self, capsys, caplog):
+        def my_action():
+            try:
+                raise ValueError("private cause")
+            except ValueError as cause:
+                raise RuntimeError("private message") from cause
 
         with patch("sys.stdin", StringIO("{}")):
             with pytest.raises(SystemExit) as exc_info:
@@ -93,7 +96,24 @@ class TestRunAction:
         assert exc_info.value.code == 1
         assert capsys.readouterr().out == ""
         assert caplog.record_tuples == [("attune.action", logging.ERROR, "Action failed")]
-        assert "ValueError: something went wrong" in caplog.text
+        assert caplog.records[0].exc_info is None
+        assert "private" not in caplog.text
+
+    def test_custom_exception_handler_can_emit_legacy_json(self, capsys):
+        def my_action():
+            raise ValueError("private message")
+
+        def report_failure(_exc: Exception) -> None:
+            emit_error("Action failed")
+
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(SystemExit) as exc_info:
+            run_action(my_action, on_exception=report_failure)
+
+        assert exc_info.value.code == 1
+        assert json.loads(capsys.readouterr().out) == {
+            "success": False,
+            "error": "Action failed",
+        }
 
     @pytest.mark.parametrize(("handler_result", "exit_status"), [(None, 1), (7, 7), (0, 0)])
     def test_custom_exception_handler(self, handler_result, exit_status, capsys, caplog):

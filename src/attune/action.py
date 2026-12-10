@@ -16,7 +16,7 @@ declared by the function are silently ignored (via ``**kwargs`` or filtering).
 
 Default exit codes:
 - 0: success (result is written to stdout as JSON)
-- 1: failure (exception reported through Python logging)
+- 1: failure (generic message reported through Python logging)
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def emit_result(payload: Any) -> None:
 
 
 def emit_error(message: str, *, details: Any | None = None) -> None:
-    """Write a JSON error to stdout."""
+    """Write a JSON error to stdout for callers that expect that format."""
     payload: dict[str, Any] = {"success": False, "error": message}
     if details is not None:
         payload["details"] = details
@@ -80,7 +80,7 @@ def run_action(
         on_exception: Optional callback that receives the exception when
             ``catch_exceptions`` is True. Return an integer exit status or
             ``None`` to exit with status 1. By default, the ``attune.action``
-            logger reports the exception and the runner exits with status 1.
+            logger reports a generic message and the runner exits with status 1.
     """
     try:
         params = read_params()
@@ -114,7 +114,7 @@ def run_action(
             raise
         exit_code = None
         if on_exception is None:
-            logger.exception("Action failed")
+            logger.error("Action failed")
         else:
             exit_code = on_exception(exc)
         sys.exit(1 if exit_code is None else exit_code)

@@ -31,20 +31,28 @@ Your function declares whatever parameters it needs as keyword arguments —
 they're matched from the JSON input. Extra parameters not in your signature
 are silently dropped (unless you add `**kwargs`).
 
-By default, `run_action` reports uncaught exceptions through the `attune.action`
-logger using the action's Python logging configuration and exits with code `1`.
-Pass `on_exception` to handle the exception yourself. The callback can return
-an integer exit status or return `None` to exit with status `1`.
+By default, `run_action` logs `Action failed` through the `attune.action` logger
+using the action's Python logging configuration and exits with status `1`.
+The default record contains only the generic message. The Attune worker uses
+the exit status to detect a failure and stderr to build a failure summary.
+
+Pass `on_exception` to customize failure reporting. The callback receives the
+original exception and can return an integer exit status. Returning `None`
+uses status `1`. For callers that read the previous JSON error from stdout,
+use `emit_error` in the callback with a message intended for those callers.
 
 ```python
-import logging
+from attune.action import emit_error
 
-def report_failure(exc: Exception) -> None:
-    logging.getLogger(__name__).error("Action failed (%s)", type(exc).__name__)
+def report_failure(_exc: Exception) -> None:
+    emit_error("Action failed")
 
 attune.run_action(main, on_exception=report_failure)
 ```
 
+An action that needs a traceback can call `logger.exception(...)` in its
+callback. When logging sensitive details to stderr under the Attune worker,
+set both `stderr` and `error` to `secret` in the action's `output_policy`.
 Set `catch_exceptions=False` to let exceptions propagate to the caller directly.
 
 ### Accessing Execution Context
