@@ -1,8 +1,9 @@
 """Tests for attune.action module."""
 
 import json
+import logging
 from io import StringIO
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 
@@ -71,7 +72,7 @@ class TestRunAction:
         output = json.loads(capsys.readouterr().out)
         assert output == {}
 
-    def test_missing_required_param_produces_error(self, capsys):
+    def test_missing_required_param_is_logged(self, capsys, caplog):
         def my_action(url: str):
             return {"url": url}
 
@@ -79,11 +80,10 @@ class TestRunAction:
             with pytest.raises(SystemExit) as exc_info:
                 run_action(my_action)
         assert exc_info.value.code == 1
-        output = json.loads(capsys.readouterr().out)
-        assert output["success"] is False
-        assert "url" in output["error"]
+        assert capsys.readouterr().out == ""
+        assert "missing 1 required positional argument: 'url'" in caplog.text
 
-    def test_action_exception_produces_error(self, capsys):
+    def test_action_exception_is_logged(self, capsys, caplog):
         def my_action(name: str = "x"):
             raise ValueError("something went wrong")
 
@@ -91,14 +91,35 @@ class TestRunAction:
             with pytest.raises(SystemExit) as exc_info:
                 run_action(my_action)
         assert exc_info.value.code == 1
-        output = json.loads(capsys.readouterr().out)
-        assert output["success"] is False
-        assert "something went wrong" in output["error"]
+        assert capsys.readouterr().out == ""
+        assert caplog.record_tuples == [("attune.action", logging.ERROR, "Action failed")]
+        assert "ValueError: something went wrong" in caplog.text
 
-    def test_catch_exceptions_false_raises(self):
+    @pytest.mark.parametrize(("handler_result", "exit_status"), [(None, 1), (7, 7), (0, 0)])
+    def test_custom_exception_handler(self, handler_result, exit_status, capsys, caplog):
+        error = ValueError("something went wrong")
+        handle_exception = Mock(return_value=handler_result)
+
+        def my_action():
+            raise error
+
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(SystemExit) as exc_info:
+            run_action(my_action, on_exception=handle_exception)
+
+        assert exc_info.value.code == exit_status
+        handle_exception.assert_called_once_with(error)
+        assert capsys.readouterr().out == ""
+        assert not caplog.records
+
+    def test_catch_exceptions_false_raises(self, capsys, caplog):
+        handle_exception = Mock()
+
         def my_action():
             raise RuntimeError("boom")
 
-        with patch("sys.stdin", StringIO("{}")):
-            with pytest.raises(RuntimeError, match="boom"):
-                run_action(my_action, catch_exceptions=False)
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(RuntimeError, match="boom"):
+            run_action(my_action, catch_exceptions=False, on_exception=handle_exception)
+
+        handle_exception.assert_not_called()
+        assert capsys.readouterr().out == ""
+        assert not caplog.records

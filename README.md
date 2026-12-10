@@ -31,6 +31,22 @@ Your function declares whatever parameters it needs as keyword arguments —
 they're matched from the JSON input. Extra parameters not in your signature
 are silently dropped (unless you add `**kwargs`).
 
+By default, `run_action` reports uncaught exceptions through the `attune.action`
+logger using the action's Python logging configuration and exits with code `1`.
+Pass `on_exception` to handle the exception yourself. The callback can return
+an integer exit status or return `None` to exit with status `1`.
+
+```python
+import logging
+
+def report_failure(exc: Exception) -> None:
+    logging.getLogger(__name__).error("Action failed (%s)", type(exc).__name__)
+
+attune.run_action(main, on_exception=report_failure)
+```
+
+Set `catch_exceptions=False` to let exceptions propagate to the caller directly.
+
 ### Accessing Execution Context
 
 The context is a module-level singleton available anywhere after import:

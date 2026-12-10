@@ -14,17 +14,20 @@ The entrypoint function declares whatever parameters it needs — they are
 passed as keyword arguments from the parsed stdin JSON. Parameters not
 declared by the function are silently ignored (via ``**kwargs`` or filtering).
 
-Exit codes:
+Default exit codes:
 - 0: success (result is written to stdout as JSON)
-- 1: failure (error details written to stdout as JSON with ``success: false``)
+- 1: failure (exception reported through Python logging)
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import sys
-import traceback
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 def read_params() -> dict[str, Any]:
@@ -55,6 +58,7 @@ def run_action(
     entrypoint: Callable[..., Any],
     *,
     catch_exceptions: bool = True,
+    on_exception: Callable[[Exception], int | None] | None = None,
 ) -> None:
     """Run an action entrypoint with automatic parameter parsing and output handling.
 
@@ -71,9 +75,12 @@ def run_action(
 
     Args:
         entrypoint: The action function to execute.
-        catch_exceptions: If True (default), uncaught exceptions are caught and
-            reported as JSON errors on stdout with exit code 1. Set to False for
-            development/debugging to let exceptions propagate.
+        catch_exceptions: If True (default), handle exceptions before exiting.
+            Set to False to let exceptions propagate directly to the caller.
+        on_exception: Optional callback that receives the exception when
+            ``catch_exceptions`` is True. Return an integer exit status or
+            ``None`` to exit with status 1. By default, the ``attune.action``
+            logger reports the exception and the runner exits with status 1.
     """
     try:
         params = read_params()
@@ -105,8 +112,9 @@ def run_action(
     except Exception as exc:
         if not catch_exceptions:
             raise
-        emit_error(
-            str(exc),
-            details=traceback.format_exc() if sys.stderr.isatty() else None,
-        )
-        sys.exit(1)
+        exit_code = None
+        if on_exception is None:
+            logger.exception("Action failed")
+        else:
+            exit_code = on_exception(exc)
+        sys.exit(1 if exit_code is None else exit_code)
