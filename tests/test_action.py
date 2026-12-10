@@ -1,12 +1,13 @@
 """Tests for attune.action module."""
 
 import json
+import logging
 from io import StringIO
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 
-from attune.action import read_params, run_action
+from attune.action import emit_error, read_params, run_action
 
 
 class TestReadParams:
@@ -71,7 +72,7 @@ class TestRunAction:
         output = json.loads(capsys.readouterr().out)
         assert output == {}
 
-    def test_missing_required_param_produces_error(self, capsys):
+    def test_missing_required_param_is_logged(self, capsys, caplog):
         def my_action(url: str):
             return {"url": url}
 
@@ -79,26 +80,66 @@ class TestRunAction:
             with pytest.raises(SystemExit) as exc_info:
                 run_action(my_action)
         assert exc_info.value.code == 1
-        output = json.loads(capsys.readouterr().out)
-        assert output["success"] is False
-        assert "url" in output["error"]
+        assert capsys.readouterr().out == ""
+        assert caplog.messages == ["Action failed"]
 
-    def test_action_exception_produces_error(self, capsys):
-        def my_action(name: str = "x"):
-            raise ValueError("something went wrong")
+    def test_default_failure_log_omits_exception_details(self, capsys, caplog):
+        def my_action():
+            try:
+                raise ValueError("private cause")
+            except ValueError as cause:
+                raise RuntimeError("private message") from cause
 
         with patch("sys.stdin", StringIO("{}")):
             with pytest.raises(SystemExit) as exc_info:
                 run_action(my_action)
         assert exc_info.value.code == 1
-        output = json.loads(capsys.readouterr().out)
-        assert output["success"] is False
-        assert "something went wrong" in output["error"]
+        assert capsys.readouterr().out == ""
+        assert caplog.record_tuples == [("attune.action", logging.ERROR, "Action failed")]
+        assert caplog.records[0].exc_info is None
+        assert "private" not in caplog.text
 
-    def test_catch_exceptions_false_raises(self):
+    def test_custom_exception_handler_can_emit_legacy_json(self, capsys):
+        def my_action():
+            raise ValueError("private message")
+
+        def report_failure(_exc: Exception) -> None:
+            emit_error("Action failed")
+
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(SystemExit) as exc_info:
+            run_action(my_action, on_exception=report_failure)
+
+        assert exc_info.value.code == 1
+        assert json.loads(capsys.readouterr().out) == {
+            "success": False,
+            "error": "Action failed",
+        }
+
+    @pytest.mark.parametrize(("handler_result", "exit_status"), [(None, 1), (7, 7), (0, 0)])
+    def test_custom_exception_handler(self, handler_result, exit_status, capsys, caplog):
+        error = ValueError("something went wrong")
+        handle_exception = Mock(return_value=handler_result)
+
+        def my_action():
+            raise error
+
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(SystemExit) as exc_info:
+            run_action(my_action, on_exception=handle_exception)
+
+        assert exc_info.value.code == exit_status
+        handle_exception.assert_called_once_with(error)
+        assert capsys.readouterr().out == ""
+        assert not caplog.records
+
+    def test_catch_exceptions_false_raises(self, capsys, caplog):
+        handle_exception = Mock()
+
         def my_action():
             raise RuntimeError("boom")
 
-        with patch("sys.stdin", StringIO("{}")):
-            with pytest.raises(RuntimeError, match="boom"):
-                run_action(my_action, catch_exceptions=False)
+        with patch("sys.stdin", StringIO("{}")), pytest.raises(RuntimeError, match="boom"):
+            run_action(my_action, catch_exceptions=False, on_exception=handle_exception)
+
+        handle_exception.assert_not_called()
+        assert capsys.readouterr().out == ""
+        assert not caplog.records
