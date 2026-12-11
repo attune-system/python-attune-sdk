@@ -2,7 +2,7 @@
 
 A lightweight Python package providing boilerplate for writing [Attune](https://github.com/attune-system/attune) actions and sensors.
 
-SDK 0.5.16 is generated from the Attune OpenAPI 0.11.5 contract.
+SDK 0.5.17 is generated from the Attune OpenAPI 0.11.6 contract.
 
 ## Installation
 
