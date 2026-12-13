@@ -5,6 +5,7 @@ class LogAvailabilityState(str, Enum):
     EMPTY = "empty"
     FINALIZING = "finalizing"
     INCOMPLETE = "incomplete"
+    INLINE = "inline"
     READY = "ready"
     UNKNOWN = "unknown"
 

@@ -87,6 +87,8 @@ class CreateActionRequest:
         runtime_ref (None | str | Unset): Optional runtime reference for this action Example: core.python.
         runtime_version_constraint (None | str | Unset): Optional semver version constraint for the runtime (e.g.,
             ">=3.12", ">=3.12,<4.0", "~18.0") Example: >=3.12.
+        stdout_log_inline_max_bytes (int | None | Unset): Largest stdout stream to keep in the execution result.
+            Omission inherits the deployment default. Example: 4096.
         timeout_seconds (int | None | Unset): Optional default execution timeout in seconds for executions of this
             action.
             When omitted, executions fall back to the app-level
@@ -134,6 +136,7 @@ class CreateActionRequest:
     runtime: int | None | Unset = UNSET
     runtime_ref: None | str | Unset = UNSET
     runtime_version_constraint: None | str | Unset = UNSET
+    stdout_log_inline_max_bytes: int | None | Unset = UNSET
     timeout_seconds: int | None | Unset = UNSET
     worker_affinity: WorkerAffinity | Unset = UNSET
     worker_selector: CreateActionRequestWorkerSelector | Unset = UNSET
@@ -306,6 +309,12 @@ class CreateActionRequest:
         else:
             runtime_version_constraint = self.runtime_version_constraint
 
+        stdout_log_inline_max_bytes: int | None | Unset
+        if isinstance(self.stdout_log_inline_max_bytes, Unset):
+            stdout_log_inline_max_bytes = UNSET
+        else:
+            stdout_log_inline_max_bytes = self.stdout_log_inline_max_bytes
+
         timeout_seconds: int | None | Unset
         if isinstance(self.timeout_seconds, Unset):
             timeout_seconds = UNSET
@@ -382,6 +391,8 @@ class CreateActionRequest:
             field_dict["runtime_ref"] = runtime_ref
         if runtime_version_constraint is not UNSET:
             field_dict["runtime_version_constraint"] = runtime_version_constraint
+        if stdout_log_inline_max_bytes is not UNSET:
+            field_dict["stdout_log_inline_max_bytes"] = stdout_log_inline_max_bytes
         if timeout_seconds is not UNSET:
             field_dict["timeout_seconds"] = timeout_seconds
         if worker_affinity is not UNSET:
@@ -761,6 +772,17 @@ class CreateActionRequest:
             d.pop("runtime_version_constraint", UNSET)
         )
 
+        def _parse_stdout_log_inline_max_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        stdout_log_inline_max_bytes = _parse_stdout_log_inline_max_bytes(
+            d.pop("stdout_log_inline_max_bytes", UNSET)
+        )
+
         def _parse_timeout_seconds(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -823,6 +845,7 @@ class CreateActionRequest:
             runtime=runtime,
             runtime_ref=runtime_ref,
             runtime_version_constraint=runtime_version_constraint,
+            stdout_log_inline_max_bytes=stdout_log_inline_max_bytes,
             timeout_seconds=timeout_seconds,
             worker_affinity=worker_affinity,
             worker_selector=worker_selector,
