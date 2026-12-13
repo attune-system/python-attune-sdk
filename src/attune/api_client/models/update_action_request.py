@@ -87,6 +87,8 @@ class UpdateActionRequest:
         runtime_ref (None | str | Unset): Runtime reference Example: core.python.
         runtime_version_constraint (None | RuntimeVersionConstraintPatchType0 | RuntimeVersionConstraintPatchType1 |
             Unset):
+        stdout_log_inline_max_bytes (int | None | Unset): Omission preserves the override, null restores the deployment
+            default, and zero streams from the first byte.
         timeout_seconds (None | TimeoutSecondsPatchType0 | TimeoutSecondsPatchType1 | Unset):
         worker_affinity (None | Unset | WorkerAffinity):
         worker_selector (None | Unset | UpdateActionRequestWorkerSelectorType0): Exact worker label requirements. All
@@ -142,6 +144,7 @@ class UpdateActionRequest:
         | RuntimeVersionConstraintPatchType1
         | Unset
     ) = UNSET
+    stdout_log_inline_max_bytes: int | None | Unset = UNSET
     timeout_seconds: (
         None | TimeoutSecondsPatchType0 | TimeoutSecondsPatchType1 | Unset
     ) = UNSET
@@ -389,6 +392,12 @@ class UpdateActionRequest:
         else:
             runtime_version_constraint = self.runtime_version_constraint
 
+        stdout_log_inline_max_bytes: int | None | Unset
+        if isinstance(self.stdout_log_inline_max_bytes, Unset):
+            stdout_log_inline_max_bytes = UNSET
+        else:
+            stdout_log_inline_max_bytes = self.stdout_log_inline_max_bytes
+
         timeout_seconds: dict[str, Any] | None | Unset
         if isinstance(self.timeout_seconds, Unset):
             timeout_seconds = UNSET
@@ -480,6 +489,8 @@ class UpdateActionRequest:
             field_dict["runtime_ref"] = runtime_ref
         if runtime_version_constraint is not UNSET:
             field_dict["runtime_version_constraint"] = runtime_version_constraint
+        if stdout_log_inline_max_bytes is not UNSET:
+            field_dict["stdout_log_inline_max_bytes"] = stdout_log_inline_max_bytes
         if timeout_seconds is not UNSET:
             field_dict["timeout_seconds"] = timeout_seconds
         if worker_affinity is not UNSET:
@@ -1078,6 +1089,17 @@ class UpdateActionRequest:
             d.pop("runtime_version_constraint", UNSET)
         )
 
+        def _parse_stdout_log_inline_max_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        stdout_log_inline_max_bytes = _parse_stdout_log_inline_max_bytes(
+            d.pop("stdout_log_inline_max_bytes", UNSET)
+        )
+
         def _parse_timeout_seconds(
             data: object,
         ) -> None | TimeoutSecondsPatchType0 | TimeoutSecondsPatchType1 | Unset:
@@ -1201,6 +1223,7 @@ class UpdateActionRequest:
             runtime=runtime,
             runtime_ref=runtime_ref,
             runtime_version_constraint=runtime_version_constraint,
+            stdout_log_inline_max_bytes=stdout_log_inline_max_bytes,
             timeout_seconds=timeout_seconds,
             worker_affinity=worker_affinity,
             worker_selector=worker_selector,
