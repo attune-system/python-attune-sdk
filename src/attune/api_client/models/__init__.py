@@ -516,6 +516,14 @@ from .component_counts import ComponentCounts
 from .component_summary import ComponentSummary
 from .concurrency_policy_request import ConcurrencyPolicyRequest
 from .concurrency_policy_response import ConcurrencyPolicyResponse
+from .confirm_workflow_recovery_response_200 import ConfirmWorkflowRecoveryResponse200
+from .confirm_workflow_recovery_response_200_data import (
+    ConfirmWorkflowRecoveryResponse200Data,
+)
+from .confirm_workflow_recovery_response_201 import ConfirmWorkflowRecoveryResponse201
+from .confirm_workflow_recovery_response_201_data import (
+    ConfirmWorkflowRecoveryResponse201Data,
+)
 from .content_response_200 import ContentResponse200
 from .content_response_503 import ContentResponse503
 from .cordon_worker_request import CordonWorkerRequest
@@ -996,6 +1004,12 @@ from .get_worker_status_analytics_response_200 import (
 from .get_worker_status_analytics_response_200_data import (
     GetWorkerStatusAnalyticsResponse200Data,
 )
+from .get_workflow_recovery_lineage_response_200 import (
+    GetWorkflowRecoveryLineageResponse200,
+)
+from .get_workflow_recovery_lineage_response_200_data import (
+    GetWorkflowRecoveryLineageResponse200Data,
+)
 from .get_workflow_response_200 import GetWorkflowResponse200
 from .get_workflow_response_200_data import GetWorkflowResponse200Data
 from .get_workflow_response_200_data_definition import (
@@ -1351,6 +1365,7 @@ from .permission_role_target_type import PermissionRoleTargetType
 from .permission_scope import PermissionScope
 from .permission_set_role_assignment_response import PermissionSetRoleAssignmentResponse
 from .permission_set_summary import PermissionSetSummary
+from .pinned_workflow_task import PinnedWorkflowTask
 from .platform_catalog_state_response import PlatformCatalogStateResponse
 from .platform_catalog_status import PlatformCatalogStatus
 from .policy_input_approval_request import PolicyInputApprovalRequest
@@ -1364,6 +1379,10 @@ from .preferred_worker_selector_term import PreferredWorkerSelectorTerm
 from .preview_dashboard_request import PreviewDashboardRequest
 from .preview_work_queue_items_request import PreviewWorkQueueItemsRequest
 from .preview_work_queue_items_response import PreviewWorkQueueItemsResponse
+from .preview_workflow_recovery_response_200 import PreviewWorkflowRecoveryResponse200
+from .preview_workflow_recovery_response_200_data import (
+    PreviewWorkflowRecoveryResponse200Data,
+)
 from .promote_cache_generation_request import PromoteCacheGenerationRequest
 from .provider_profile_response import ProviderProfileResponse
 from .python_environment import PythonEnvironment
@@ -1384,6 +1403,11 @@ from .rbac_owner_constraint import RbacOwnerConstraint
 from .rbac_pack_owner_constraint import RbacPackOwnerConstraint
 from .rbac_pack_state_constraint import RbacPackStateConstraint
 from .rbac_resource import RbacResource
+from .reconciliation_challenge import ReconciliationChallenge
+from .recovery_attempt import RecoveryAttempt
+from .recovery_task import RecoveryTask
+from .recovery_unavailable import RecoveryUnavailable
+from .recovery_uncertainty import RecoveryUncertainty
 from .refresh_token_request import RefreshTokenRequest
 from .refresh_token_response_200 import RefreshTokenResponse200
 from .refresh_token_response_200_data import RefreshTokenResponse200Data
@@ -1732,6 +1756,8 @@ from .worker_summary import WorkerSummary
 from .worker_toleration import WorkerToleration
 from .worker_type import WorkerType
 from .workflow_cache_iteration_state import WorkflowCacheIterationState
+from .workflow_recovery_confirm_request import WorkflowRecoveryConfirmRequest
+from .workflow_recovery_preview_request import WorkflowRecoveryPreviewRequest
 from .workflow_response import WorkflowResponse
 from .workflow_response_definition import WorkflowResponseDefinition
 from .workflow_response_out_schema_type_0 import WorkflowResponseOutSchemaType0
@@ -2032,6 +2058,10 @@ __all__ = (
     "ComponentSummary",
     "ConcurrencyPolicyRequest",
     "ConcurrencyPolicyResponse",
+    "ConfirmWorkflowRecoveryResponse200",
+    "ConfirmWorkflowRecoveryResponse200Data",
+    "ConfirmWorkflowRecoveryResponse201",
+    "ConfirmWorkflowRecoveryResponse201Data",
     "ContentResponse200",
     "ContentResponse503",
     "CordonWorkerRequest",
@@ -2326,6 +2356,8 @@ __all__ = (
     "GetVersionResponse200Data",
     "GetWorkerStatusAnalyticsResponse200",
     "GetWorkerStatusAnalyticsResponse200Data",
+    "GetWorkflowRecoveryLineageResponse200",
+    "GetWorkflowRecoveryLineageResponse200Data",
     "GetWorkflowResponse200",
     "GetWorkflowResponse200Data",
     "GetWorkflowResponse200DataDefinition",
@@ -2551,6 +2583,7 @@ __all__ = (
     "PermissionScope",
     "PermissionSetRoleAssignmentResponse",
     "PermissionSetSummary",
+    "PinnedWorkflowTask",
     "PlatformCatalogStateResponse",
     "PlatformCatalogStatus",
     "PolicyInputApprovalRequest",
@@ -2564,6 +2597,8 @@ __all__ = (
     "PreviewDashboardRequest",
     "PreviewWorkQueueItemsRequest",
     "PreviewWorkQueueItemsResponse",
+    "PreviewWorkflowRecoveryResponse200",
+    "PreviewWorkflowRecoveryResponse200Data",
     "PromoteCacheGenerationRequest",
     "ProviderProfileResponse",
     "PythonEnvironment",
@@ -2582,6 +2617,11 @@ __all__ = (
     "RbacPackOwnerConstraint",
     "RbacPackStateConstraint",
     "RbacResource",
+    "ReconciliationChallenge",
+    "RecoveryAttempt",
+    "RecoveryTask",
+    "RecoveryUnavailable",
+    "RecoveryUncertainty",
     "RefreshTokenRequest",
     "RefreshTokenResponse200",
     "RefreshTokenResponse200Data",
@@ -2830,6 +2870,8 @@ __all__ = (
     "WorkerToleration",
     "WorkerType",
     "WorkflowCacheIterationState",
+    "WorkflowRecoveryConfirmRequest",
+    "WorkflowRecoveryPreviewRequest",
     "WorkflowResponse",
     "WorkflowResponseDefinition",
     "WorkflowResponseOutSchemaType0",
