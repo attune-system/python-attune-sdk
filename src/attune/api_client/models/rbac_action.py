@@ -11,6 +11,7 @@ class RbacAction(str, Enum):
     INSTALL = "install"
     MANAGE = "manage"
     READ = "read"
+    RECOVER = "recover"
     RESPOND = "respond"
     UPDATE = "update"
     USE = "use"
